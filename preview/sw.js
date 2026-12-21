@@ -1,4 +1,4 @@
-const P='guitar-'+new URL(registration.scope).pathname+'|',V=P+'lobby140',CORE=['./','index.html','three.min.js','manifest.webmanifest','fonts/fonts.css','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png'];
+const P='guitar-'+new URL(registration.scope).pathname+'|',V=P+'37300b2d',CORE=['./','index.html','three.min.js','manifest.webmanifest','fonts/fonts.css','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(P)&&x!=V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET'||new URL(r.url).origin!=location.origin)return;

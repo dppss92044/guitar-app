@@ -57,13 +57,13 @@ form{display:grid;gap:10px}input,textarea{width:100%;border:0;border-bottom:1.5p
 .us .top{left:12px;top:36px;font-weight:700;font-size:17px}.us .chs{left:12px;top:150px;display:flex;gap:6px}.us .chs b{font-size:13px;padding:3px 10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;transition:background .3s,color .3s}.us .chs.hot b{background:var(--ink);color:#fff;border-color:var(--ink)}
 .us .bk{left:30px;top:20px;width:220px;height:150px;border-radius:14px;background:var(--bg);box-shadow:0 8px 24px #0002;padding:10px;font-size:13px}.us .sq{border:1.5px solid var(--line);border-radius:14px;padding:4px 10px;background:#fff;min-height:28px}.us .sq:empty::before{content:"搜尋 91 譜";color:#aaa}.us .rw{padding:6px 10px;border-radius:10px;margin-top:4px}.us .rw small{opacity:.55;margin-left:6px}
 .us .ty{left:30px;top:50px;width:220px;height:96px;border-radius:12px;border:1.5px solid var(--line);background:#fff;padding:10px;font:14px/1.5 ui-monospace,monospace}.us .fb{left:150px;top:30px;width:118px;height:100px}
-.uc{list-style:none;padding:0;margin:14px 4px 4px;min-height:96px}.uc li{opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s;margin:3px 0;font-size:15px}.uc li.on{opacity:1;transform:none}.uc li.old{color:var(--mid)}
+.uc{list-style:none;padding:0;margin:12px 4px 2px;min-height:34px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px}.uc li{opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s;font-size:15px;padding:4px 12px;border-radius:14px;background:#fff}.uc li.on{opacity:1;transform:none}.uc li.old{color:var(--mid);background:#efebe6;text-decoration:line-through}
 .uf{display:flex;align-items:center;justify-content:space-between;margin-top:8px}.uf .chip2{padding:0 16px;border-radius:22px}#ud{display:flex;gap:6px}#ud i{width:7px;height:7px;border-radius:50%;background:var(--line)}#ud i.on{background:var(--ink)}
 .gold{background:#c4952f;color:#fff;border-radius:22px;padding:0 20px;font-weight:600}
 </style></head><body>
 <main id="app">
 
-<div class="bar"><button id="title" aria-haspopup="dialog"></button><div><span id="ver">v1.3.0<br>2026/12/22 00:50</span><button id="bell" aria-label="更新說明"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4zM10 20.5a2 2 0 0 0 4 0"/></svg><i></i></button><button id="view" aria-label="切換視角"><svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.500"/></svg></button><button id="mb" aria-label="設定" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/></svg></button></div></div>
+<div class="bar"><button id="title" aria-haspopup="dialog"></button><div><span id="ver">v1.3.1<br>2026/12/22 00:45</span><button id="bell" aria-label="更新說明"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4zM10 20.5a2 2 0 0 0 4 0"/></svg><i></i></button><button id="view" aria-label="切換視角"><svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.500"/></svg></button><button id="mb" aria-label="設定" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/></svg></button></div></div>
 <div id="stage"><div class="cube"><div class="L" id="L1"><i></i></div></div><div class="L" id="L2"><canvas id="gt" aria-label="3D 吉他，拖曳旋轉，在弦上滑動刷弦"></canvas></div><div class="cube"><div class="L" id="L3"><div id="vlab" role="status"></div><div id="held" aria-label="按住的手指"><b>T</b><b>1</b><b>2</b><b>3</b><b>4</b></div><div id="name"></div><div id="next"></div><div id="cnt"></div></div></div><div id="no3d" hidden>這個瀏覽器無法顯示 3D</div></div>
 <div id="deck"><div id="rib" role="slider" tabindex="0" aria-label="歌曲位置" aria-valuemin="1"><div id="track"></div></div>
 <button id="cue" aria-label="歌詞"><div id="lt"></div></button><div id="segs"></div>
@@ -79,9 +79,9 @@ form{display:grid;gap:10px}input,textarea{width:100%;border:0;border-bottom:1.5p
 <div class="set"><span id="l3">左撇子</span><button class="tg" id="left" role="switch" aria-checked="false" aria-labelledby="l3"></button></div>
 <div class="set"><span>調音</span><div id="tun"></div></div>
 <div class="set"><span id="l9">版本通知</span><button class="tg" id="nt" role="switch" aria-checked="false" aria-labelledby="l9"></button></div>
-<div class="set"><span>版本</span><button id="vinfo" class="chip2" style="padding:0 14px">v1.3.0 更新說明</button></div>
+<div class="set"><span>版本</span><button id="vinfo" class="chip2" style="padding:0 14px">更新說明</button></div>
 <div class="chips" id="lib"></div></dialog>
-<dialog id="upd" aria-label="更新說明"><div class="uh"><b id="uv"></b><small>關閉版本通知：設定/版本/關閉</small></div><h3 id="ut"></h3><div class="us" id="us"></div><ol class="uc" id="uc"></ol><div class="uf"><button id="urp" class="chip2">重播</button><span id="ud"></span><button id="uok" class="gold">知道了</button></div></dialog>
+<dialog id="upd" aria-label="更新說明"><h3 id="ut" hidden></h3><div class="us" id="us"></div><ol class="uc" id="uc"></ol><div class="uf"><button id="urp" class="chip2">重播</button><span id="ud" hidden></span><button id="uok" class="gold" autofocus>知道了</button></div></dialog>
 <dialog id="dlg" aria-label="編輯歌曲"><form id="form">
 <div class="g2"><input id="s-title" required maxlength="80" placeholder="歌名" aria-label="歌名"><input id="s-artist" maxlength="80" placeholder="歌手" aria-label="歌手"><label>Capo<input id="s-capo" type="number" min="0" max="11"></label><label>BPM<input id="s-bpm" type="number" min="30" max="140"></label></div>
 <textarea id="s-text" spellcheck="false" required aria-label="和弦"></textarea><div class="chips" id="keys" style="margin:0"></div>
@@ -613,12 +613,12 @@ mine=store.get('songs',[]);load();shown=song();seen(curCh(),'↓');
  R.onclick=e=>{const b=e.target.closest('[data-pu]');if(b)grab(b.dataset.pu,b.dataset.t,b.dataset.a)};
  window.__pu={grab,fing}}
 // 更新說明：同一舞台先「原本」再「現在」，動畫做到哪，文字才一行一行出現（出現後保留）
-{const APP='1.3.0',U=$('upd'),ST=$('us'),UC=$('uc'),B=$('bell'),NT=$('nt'),cl=x=>x<0?0:x>1?1:x,S=(a,b,t)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)},P=(e,x,y,k='')=>e.style.transform=`translate(${x}px,${y}px)${k}`;
+{const APP='1.3.1',U=$('upd'),ST=$('us'),UC=$('uc'),B=$('bell'),NT=$('nt'),cl=x=>x<0?0:x>1?1:x,S=(a,b,t)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)},P=(e,x,y,k='')=>e.style.transform=`translate(${x}px,${y}px)${k}`;
  const GT='<svg viewBox="0 0 190 76"><rect x="2" y="27" width="22" height="22" rx="4" fill="#4a2f1f"/><rect x="22" y="31" width="92" height="14" fill="#3b2a20"/><path d="M110 38c0-30 26-36 40-28 6 3 10 3 16 0 14-8 22 6 22 28s-8 36-22 28c-6-3-10-3-16 0-14 8-40 2-40-28z" fill="#d49a58"/><circle cx="140" cy="38" r="9" fill="#2b2320"/>'+[0,1,2,3,4,5].map(i=>`<line x1="6" y1="${32.5+i*2.2}" x2="176" y2="${32.5+i*2.2}" stroke="#e9dcc8" stroke-width=".7"/>`).join('')+'</svg>';
  const FB='<svg viewBox="0 0 118 100"><g stroke="#2b2320" stroke-width="1.2">'+[0,1,2,3,4,5].map(i=>`<line x1="${12+i*19}" y1="8" x2="${12+i*19}" y2="92"/>`).join('')+[0,1,2,3,4].map(i=>`<line x1="12" y1="${8+i*21}" x2="107" y2="${8+i*21}"/>`).join('')+'</g><g id="fbd" fill="#c9202c"></g></svg>';
  const DOT=(L)=>L.map(([s,f])=>`<circle cx="${12+s*19}" cy="${8+f*21-10.5}" r="7"/>`).join('');
- const PG=[{t:'旋轉改對了，手勢同 Google Maps',d:14,
-  c:[[1.5,'原本：往右拖，吉他卻往左轉。',1],[4.2,'現在：一指拖曳，畫面跟著手指走。'],[6.9,'兩指轉動，平面 360 度旋轉。'],[9.1,'兩指捏合，放大縮小。'],[11.3,'兩指一起上下滑，傾斜翻到背面。']],
+ const PG=[{t:'手勢',d:14,
+  c:[[1.5,'方向相反',1],[4.2,'手勢同 Google Maps']],
   h:'<span class="tag"></span><div class="a gt">'+GT+'</div><div class="a fg"></div><div class="a fg"></div>',
   f(t,E){const[tag,g,f1,f2]=E,cx=140,cy=95,old=t<2.8;tag.textContent=old?'原本':'現在';tag.className='tag'+(old?'':' now');ST.classList.toggle('old',old);
    let tx=0,r=0,s=1,rx=0,a=null,b=null,dn=false;
@@ -628,29 +628,18 @@ mine=store.get('songs',[]);load();shown=song();seen(curCh(),'↓');
    else if(t<10.2){const m=S(8.5,9.5,t),d=35+40*m;s=1+.4*m*(1-S(9.8,10.2,t));if(t>8.2&&t<9.8){a=[cx-d,cy];b=[cx+d,cy];dn=t>8.4&&t<9.6}}
    else{const m=S(10.5,11.7,t);rx=58*m*(1-S(13.2,13.8,t));if(t>10.2&&t<12){a=[cx-30,cy+35-50*m];b=[cx+30,cy+35-50*m];dn=t>10.4&&t<11.8}}
    P(g,cx+tx,cy,` perspective(420px) rotateX(${rx}deg) rotate(${r}deg) scale(${s})`);
-   for(const[e,p]of[[f1,a],[f2,b]]){e.style.opacity=p?1:0;if(p)P(e,p[0],p[1]);e.classList.toggle('dn',!!p&&dn)}}},
- {t:'搜尋 91 譜，自動換指法',d:14,
-  c:[[1.6,'原本：新歌要自己一個一個打和弦。',1],[4.1,'現在：點左上角歌名，打開歌本。'],[6.1,'在最上面搜尋 91 譜。'],[8.2,'點一首，和弦和指法自動換好。']],
-  h:'<span class="tag"></span><div class="a top">晴天</div><div class="a chs"><b>G</b><b>D/F#</b><b>Em7</b><b>Cmaj7</b></div><div class="a fb">'+FB+'</div><div class="a ty"></div><div class="a bk"><div class="sq"></div><div class="rw">我記得<small>趙雷</small></div><div class="rw">我記得你眼裡的依戀<small>周深</small></div></div><div class="a fg"></div>',
-  f(t,E){const[tag,top,chs,fb,ty,bk,f1]=E,old=t<2.8,R=bk.querySelectorAll('.rw');tag.textContent=old?'原本':'現在';tag.className='tag'+(old?'':' now');ST.classList.toggle('old',old);
-   const T='C  C/B | Am7 |\nFsus2 Gsus4 | C';ty.style.opacity=old?1:0;ty.textContent=T.slice(0,Math.max(0,Math.floor((t-.4)*14)))+(old&&Math.floor(t*3)%2?'▍':'');fb.style.opacity=old?0:1;
-   const done=t>7.5,o=S(3.75,4,t)*(1-S(7.3,7.5,t));bk.style.opacity=o;P(bk,0,(1-o)*12);top.textContent=done?'我記得':'晴天';
-   chs.innerHTML=(done?['C','C/B','Am7','Fsus2']:['G','D/F#','Em7','Cmaj7']).map(c=>`<b>${c}</b>`).join('');chs.classList.toggle('hot',t>7.5&&t<8.6);
-   const fd=fb.querySelector('#fbd');fd.innerHTML=done?DOT([[1,3],[2,2],[4,1]]):DOT([[0,3],[1,2],[5,3]]);
-   bk.querySelector('.sq').textContent=t<4.4?'':'我記得'.slice(0,Math.min(3,Math.floor((t-4.4)/.45)+1));R.forEach(r=>r.style.opacity=t>5.9?1:0);R[0].style.background=t>7&&t<7.4?'#0000000f':'';
-   let p=null,dn=false;if(!old&&t<7.6){if(t<3.8){const m=S(3,3.6,t);p=[220-190*m,170-128*m];dn=t>3.62}else if(t<6.4){p=[30,42]}else{const m=S(6.4,7,t);p=[30+40*m,42+60*m];dn=t>7.02}}
-   f1.style.opacity=p?1:0;if(p)P(f1,p[0],p[1]);f1.classList.toggle('dn',dn)}}];
+   for(const[e,p]of[[f1,a],[f2,b]]){e.style.opacity=p?1:0;if(p)P(e,p[0],p[1]);e.classList.toggle('dn',!!p&&dn)}}}];
  let pg=0,t0=0,raf=0,seen=new Set(),E=[];
  const read=()=>store.get('seenVer','')==APP,mark=()=>{store.set('seenVer',APP);B.classList.remove('new')};
  const build=i=>{pg=i;const p=PG[i];$('ut').textContent=p.t;ST.innerHTML=p.h;E=[...ST.children];UC.innerHTML=p.c.map(([,x,o])=>`<li${o?' class="old"':''}>${esc(x)}</li>`).join('');seen=new Set();$('ud').innerHTML=PG.map((_,k)=>`<i class="${k==i?'on':''}"></i>`).join('');$('uok').textContent=i<PG.length-1?'下一頁':'知道了';t0=performance.now();
   if(calm.matches){p.f(p.d-.5,E);[...UC.children].forEach(l=>l.classList.add('on'))}else{cancelAnimationFrame(raf);raf=requestAnimationFrame(run)}};
  function run(n){if(!U.open)return;const p=PG[pg],t=((n-t0)/1000)%p.d;p.f(t,E);p.c.forEach(([a],k)=>{if(t>=a&&!seen.has(k)){seen.add(k);UC.children[k].classList.add('on')}});raf=requestAnimationFrame(run)}
- const show=()=>{$('uv').textContent='v'+APP+' · 2026/12/22 00:50';if(!U.open)U.showModal();build(0)};
+ const show=()=>{if(!U.open)U.showModal();build(0)};
  B.onclick=()=>{stop();show()};$('vinfo').onclick=()=>{$('more').close();show()};$('urp').onclick=()=>build(pg);
  $('uok').onclick=()=>{if(pg<PG.length-1)build(pg+1);else U.close()};$('ud').onclick=e=>{const k=[...$('ud').children].indexOf(e.target);if(k>=0)build(k)};
  U.addEventListener('close',()=>{cancelAnimationFrame(raf);mark()});
- NT.setAttribute('aria-checked',!!store.get('notify',false));NT.onclick=()=>{const v=!on('nt');NT.setAttribute('aria-checked',v);store.set('notify',v)};
- if(!read()){if(store.get('notify',false))setTimeout(show,900);else B.classList.add('new')}}
+ NT.setAttribute('aria-checked',!!store.get('notify',true));NT.onclick=()=>{const v=!on('nt');NT.setAttribute('aria-checked',v);store.set('notify',v)};
+ if(!read()){if(store.get('notify',true))setTimeout(show,900);else B.classList.add('new')}}
 
 
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
