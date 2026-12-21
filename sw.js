@@ -1,6 +1,6 @@
-const V='guitar-847f9652',CORE=['./','index.html','three.min.js','manifest.webmanifest','fonts/fonts.css','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png'];
+const P='guitar-'+new URL(registration.scope).pathname+'|',V=P+'875c90bb',CORE=['./','index.html','three.min.js','manifest.webmanifest','fonts/fonts.css','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>skipWaiting())));
-addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('guitar-')&&x!=V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(P)&&x!=V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET'||new URL(r.url).origin!=location.origin)return;
  const put=x=>{if(x.ok){const y=x.clone();e.waitUntil(caches.open(V).then(c=>c.put(r,y)))}return x};
  e.respondWith(r.mode=='navigate'?fetch(r).then(put).catch(()=>caches.match(r).then(x=>x||caches.match('index.html'))):caches.match(r).then(x=>x||fetch(r).then(put)))});
