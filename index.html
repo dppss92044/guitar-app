@@ -73,7 +73,7 @@ form{display:grid;gap:10px}input,textarea{width:100%;border:0;border-bottom:1.5p
 </style></head><body>
 <main id="app">
 
-<div class="bar"><div><button id="home" aria-label="返回歌單"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="title" aria-haspopup="dialog"></button></div><div><span id="ver">v1.5.1<br>2026/12/22 00:41</span><button id="bell" aria-label="更新說明"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4zM10 20.5a2 2 0 0 0 4 0"/></svg><i></i></button><button id="view" aria-label="切換視角"><svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.500"/></svg></button><button id="mb" aria-label="設定" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/></svg></button></div></div>
+<div class="bar"><div><button id="home" aria-label="返回歌單"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="title" aria-haspopup="dialog"></button></div><div><span id="ver">v1.5.2<br>2026/12/22 01:15</span><button id="bell" aria-label="更新說明"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4zM10 20.5a2 2 0 0 0 4 0"/></svg><i></i></button><button id="view" aria-label="切換視角"><svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.500"/></svg></button><button id="mb" aria-label="設定" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/></svg></button></div></div>
 <div id="stage"><div class="cube"><div class="L" id="L1"><i></i></div></div><div class="L" id="L2"><canvas id="gt" aria-label="3D 吉他，拖曳旋轉，在弦上滑動刷弦"></canvas></div><div class="cube"><div class="L" id="L3"><div id="vlab" role="status"></div><div id="held" aria-label="按住的手指"><b>T</b><b>1</b><b>2</b><b>3</b><b>4</b></div><div id="name"></div><div id="next"></div><div id="cnt"></div></div></div><div id="no3d" hidden>這個瀏覽器無法顯示 3D</div></div>
 <div id="deck"><div id="rib" role="slider" tabindex="0" aria-label="歌曲位置" aria-valuemin="1"><div id="track"></div></div>
 <button id="cue" aria-label="歌詞"><div id="lt"></div></button><div id="segs"></div>
@@ -81,7 +81,7 @@ form{display:grid;gap:10px}input,textarea{width:100%;border:0;border-bottom:1.5p
 <button id="play" aria-label="播放"></button>
 <div><button id="strum"></button><button id="loop" aria-label="循環這段" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"/></svg></button></div></div>
 </div></main>
-<section id="lobby" aria-label="大廳"><div class="lw"><div class="bar"><span></span><div><span id="ver2" style="font-size:10px;line-height:1.3;text-align:right;color:#2b232080;white-space:nowrap">v1.5.1<br>2026/12/22 00:41</span><button id="lbell" aria-label="更新說明"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4zM10 20.5a2 2 0 0 0 4 0"/></svg><i></i></button></div></div><h1>選一首歌</h1><p class="sub">點歌名開始練習</p><ol id="ll"></ol><button id="ladd"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>搜尋 91 譜／加一首歌</button></div></section>
+<section id="lobby" aria-label="大廳"><div class="lw"><div class="bar"><span></span><div><span id="ver2" style="font-size:10px;line-height:1.3;text-align:right;color:#2b232080;white-space:nowrap">v1.5.2<br>2026/12/22 01:15</span><button id="lbell" aria-label="更新說明"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4zM10 20.5a2 2 0 0 0 4 0"/></svg><i></i></button></div></div><h1>選一首歌</h1><p class="sub">點歌名開始練習</p><ol id="ll"></ol><button id="ladd"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>搜尋 91 譜／加一首歌</button></div></section>
 <dialog id="book" aria-label="歌本"><div id="pu"><input id="puq" type="search" placeholder="搜尋 91 譜" enterkeyhint="search" autocomplete="off"><div id="pur"></div></div><div id="songs"></div><button id="add" aria-label="加一首歌" style="width:100%;margin-top:8px"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><div style="display:flex;gap:8px;margin-top:8px"><button id="bk" class="chip2" style="flex:1">備份</button><button id="rs" class="chip2" style="flex:1">匯入</button><input id="rf" type="file" accept=".json,application/json" hidden></div><details id="pukd"><summary>91 譜授權</summary><input id="puk" type="password" placeholder="貼上 91 譜金鑰" autocomplete="off"></details></dialog>
 <dialog id="more" aria-label="設定">
 <div class="set" id="vrow"><span>和弦</span><div class="chips" style="margin:0"><button data-v="text">簡單</button><button data-v="full">原譜</button><button data-v="pluck">撥弦</button></div></div>
@@ -110,6 +110,10 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('gtr-'+k))??d}c
 const CH={C:['x32010','032010'],G:['320003','210003'],Am:['x02210','002310'],Em:['022000','023000'],Fmaj7:['xx3210','003210'],F:['133211','134211'],Dm:['xx0231','000231'],D:['xx0232','000132'],E:['022100','023100'],A:['x02220','001230'],
 G7:['320001','320001'],C7:['x32310','032410'],A7:['x02020','002030'],E7:['020100','020100'],D7:['xx0212','000213'],B7:['x21202','021304'],Am7:['x02010','002010'],Em7:['022030','023040'],Dm7:['xx0211','000211'],Cmaj7:['x32000','032000'],
 Cadd9:['x32030','032040'],'G/B':['x20003','010004'],'C/B':['x2001x','020010'],'Am7/G':['302010','302010'],Fsus2:['xx3011','003011'],Gsus4:['330013','230014'],Dsus4:['xx0233','000134'],Asus4:['x02230','001240'],Asus2:['x02200','001200'],Bm:['x24432','013421'],'F#m':['244222','134111'],Bm7:['x24232','013121'],'D/F#':['200232','100243'],'D/C':['x30232','030142'],B7sus4:['x24252','013141'],Cm:['x35543','013421'],'D7-9':['x5454x','031420']};
+// 依標準指法圖校正、補齊（2026-12-22）：斜線和弦低音用拇指（T＝5）或小指，封閉和弦食指橫按
+Object.assign(CH,{'G/B':['x20033','010034'],'D/F#':['200232','500132'],'Am/G':['302210','402310'],'C/E':['032010','032010'],'A/C#':['x4222x','031110'],'F/A':['x03211','003211'],'C/G':['332010','342010'],'E/G#':['4x2100','402100'],
+ Fm:['133111','134111'],Gm:['355333','134111'],B:['x24442','013331'],Gmaj7:['320002','320001'],Dmaj7:['xx0222','000111'],Amaj7:['x02120','002130'],Emaj7:['021100','031200'],
+ Csus4:['x33011','034011'],Esus4:['022200','023400'],Fsus4:['133311','134411'],Bsus4:['x24452','012341'],A7sus4:['x02030','002030'],C7sus4:['x33311','023411'],D7sus4:['xx0213','000214'],E7sus4:['020200','020300'],F7sus4:['131311','131411'],G7sus4:['330011','230011']});
 const OPEN=[40,45,50,55,59,64],NOTE=['E','A','D','G','B','E'],FN=['','食指','中指','無名指','小指'];
 const L='C G | Am | Fmaj7 G | C',R='C C/B | Am7 Am7/G | Fsus2 Gsus4 | C',R2='C G | Am7 | Fmaj7 G | C';
 
@@ -128,6 +132,29 @@ const STR={one:['一個和弦刷一下',null,'M12 4v16M7 15l5 5 5-5'],four:['每
 Object.assign(CH,{1:['x3x01x','030010'],2:['xx001x','000010'],3:['0xx01x','000010'],4:['1xx01x','500010'],5:['3xx01x','300010'],6:['x0x01x','000010'],7:['x2x01x','020010']});
 const NS={1:1,2:2,3:0,4:0,5:0,6:1,7:1};
 const BASE={...CH};
+// 和弦產生器：圖庫沒有的和弦，用 E 型（根音在第 6 弦）或 A 型（根音在第 5 弦）封閉和弦推算，斜線和弦再換低音
+const NN={C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11,Cb:11,'E#':5,'B#':0,Fb:4},OPN=[4,9,2,7,11,4],_=null;
+const TP={'':[[[0,2,2,1,0,0],[1,3,4,2,1,1]],[[_,0,2,2,2,0],[0,1,3,3,3,1]]],m:[[[0,2,2,0,0,0],[1,3,4,1,1,1]],[[_,0,2,2,1,0],[0,1,3,4,2,1]]],
+ 7:[[[0,2,0,1,0,0],[1,3,1,2,1,1]],[[_,0,2,0,2,0],[0,1,3,1,4,1]]],m7:[[[0,2,0,0,0,0],[1,3,1,1,1,1]],[[_,0,2,0,1,0],[0,1,3,1,2,1]]],
+ maj7:[[[0,_,1,1,0,_],[1,0,2,3,1,0]],[[_,0,2,1,2,0],[0,1,3,2,4,1]]],sus4:[[[0,2,2,2,0,0],[1,2,3,4,1,1]],[[_,0,2,2,3,0],[0,1,2,3,4,1]]],
+ sus2:[null,[[_,0,2,2,0,0],[0,1,3,4,1,1]]],'7sus4':[[[0,2,0,2,0,0],[1,3,1,4,1,1]],[[_,0,2,0,3,0],[0,1,3,1,4,1]]],
+ 5:[[[0,2,2,_,_,_],[1,3,4,0,0,0]],[[_,0,2,2,_,_],[0,1,3,4,0,0]]],6:[null,[[_,0,2,2,2,2],[0,1,3,3,3,3]]],m6:[null,[[_,0,2,2,1,2],[0,1,3,3,2,4]]],
+ dim:[null,[[_,0,1,2,1,_],[0,1,2,4,3,0]]],m7b5:[null,[[_,0,1,0,1,_],[0,1,2,1,3,0]]],9:[null,[[_,0,-1,0,0,0],[0,2,1,3,3,3]]]};
+const AL={'':'',M:'',maj:'',min:'m',m:'m','-':'m',7:'7',dom7:'7',m7:'m7',min7:'m7','-7':'m7',maj7:'maj7',M7:'maj7','Δ':'maj7','Δ7':'maj7',sus:'sus4',sus4:'sus4',sus2:'sus2',2:'sus2','7sus':'7sus4','7sus4':'7sus4',5:'5',6:'6',m6:'m6',dim:'dim','°':'dim',dim7:'dim',m7b5:'m7b5','m7-5':'m7b5','ø':'m7b5',9:'9',add9:'',add2:'',m9:'m7',maj9:'maj7',M9:'maj7',11:'7sus4',13:'7',aug:'',
+ '+':'',madd9:'m','69':'6','6/9':'6',m11:'m7','7-9':'7','7b9':'7','7+9':'7','7#9':'7'};
+function shapeOf(name,lib){if(lib[name])return lib[name];const m=String(name).match(/^([A-G](?:#|b)?)([^/]*)(?:\/([A-G](?:#|b)?))?$/);if(!m||NN[m[1]]==null)return null;
+ const r=NN[m[1]];let base=null;if(lib[m[1]+m[2]])base=lib[m[1]+m[2]];else{const q=AL[m[2]];if(q==null)return null;const T=TP[q];let best=null;
+  T.forEach((t,k)=>{if(!t)return;let f=(r-(k?9:4)+12)%12;const w=Math.max(...t[0].filter(v=>v!=null))+f;if(w>9)f-=12;if(f<0)return;const lo=Math.min(...t[0].filter(v=>v!=null))+f;if(lo<0)return;const sc=f==0?-1:f+(k?.1:0);if(!best||sc<best.sc)best={sc,f,t}});
+  if(!best){if(q!=''&&q!='m')return shapeOf(m[1]+(/^m/.test(q)?'m':'')+(m[3]?'/'+m[3]:''),lib);return null}const{f,t}=best;base=[t[0].map(v=>v==null?'x':String(v+f)).join(''),t[1].map((g,i)=>t[0][i]==null?'0':f==0?String(g<=1?0:g-1):String(g)).join('')];
+  if(f==0)base[1]=[...base[1]].map((g,i)=>base[0][i]=='0'?'0':g).join('')}
+ if(!m[3])return base;const b=NN[m[3]];if(b==null)return base;const F=[...base[0]],G=[...base[1]],snd=F.map((v,i)=>v=='x'?null:(OPN[i]+ +v)%12),low=snd.findIndex(v=>v!=null);
+ if(snd[low]==b){for(let i=0;i<low;i++){F[i]='x';G[i]='0'}return[F.join(''),G.join('')]}
+ const f5=(b-9+12)%12,f6=(b-4+12)%12,s=(low>=1&&f5<=4)||f6>4?1:0,fr=s?f5:f6;if(fr>4)return base;
+ G[s]='0';F[s]=String(fr);for(let i=0;i<s;i++){F[i]='x';G[i]='0'}
+ if(fr>0){const used=new Set(G.filter(g=>g!='0')),free=[1,2,3,4].filter(x=>!used.has(String(x))),oth=F.map((v,i)=>i!=s&&v!='x'&&v!='0'?+v:null).filter(v=>v!=null),mx=Math.max(0,...oth);
+  G[s]=String(fr>mx&&free.length?free[free.length-1]:s==0?5:free.length?free[0]:5)}
+ return[F.join(''),G.join('')]}
+
 const isN=c=>/^[1-7]$/.test(c),PX=20;
 let mine=[],cur=store.get('cur','wojide'),ver=store.get('ver2','full'),secs=[],seq=[],pos=0,slot=0,view=0,show=null,playing=false,lp=null,db=null,editing=null,bpm=46,capo=0,sm=store.get('strum','one'),shown=null;
 if(!STR[sm])sm='one';
@@ -141,7 +168,7 @@ function parse(t){const out=[],bad=new Set();let s=null,err='',ls=0;const ns=(n,
   if(/^[>＞]/.test(l)){for(let i=ls;i<s.bars.length;i++)s.cue[i]=(s.cue[i]?s.cue[i]+' ':'')+l.slice(1).trim();continue}
   ls=s.bars.length;
   for(const b of l.split(/[|｜]/)){const c=b.trim().split(/\s+/).filter(Boolean).map(x=>x.replace('♯','#').replace('♭','b'));if(!c.length)continue;
-   if(c.length>4)err='一小節最多 4 個和弦';c.forEach(x=>CH[x]||bad.add(x));s.bars.push(c.slice(0,4))}}
+   if(c.length>4)err='一小節最多 4 個和弦';c.forEach(x=>{if(!CH[x]){const g=shapeOf(x,CH);if(g)CH[x]=g;else bad.add(x)}});s.bars.push(c.slice(0,4))}}
  const r=out.filter(x=>x.bars.length);return{secs:r,bad:[...bad],err:err||(r.length?'':'還沒有和弦')}}
 const slots=n=>n<2?[0]:n==2?[0,4]:n==3?[0,4,6]:[0,2,4,6];
 const list=()=>[...BUILT.map(b=>{const o=mine.find(m=>m.id==b.id);return o?{...b,...o}:b}),...mine.filter(m=>!BUILT.some(b=>b.id==m.id))];
