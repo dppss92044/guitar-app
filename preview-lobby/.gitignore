@@ -1,6 +1,0 @@
-.DS_Store
-*.bak
-*.dup.bak
-*.ktv.bak
-.netlify/
-node_modules/
