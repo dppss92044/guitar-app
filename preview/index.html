@@ -71,18 +71,19 @@ form{display:grid;gap:10px}input,textarea{width:100%;border:0;border-bottom:1.5p
 .card .go{grid-row:1/3;grid-column:3;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}.card .go svg{width:20px;height:20px;fill:currentColor;stroke:none}.card[aria-current=true]{border-color:#2b232066}
 #ladd{width:100%;margin-top:14px;min-height:58px;border:1.5px dashed var(--line);border-radius:22px;color:var(--mid);display:flex;gap:6px}
 #home{margin:0 -4px 0 -6px;background:#f4f1ecd9;box-shadow:0 1px 6px #0001}#home svg{width:28px;height:28px;stroke-width:2.2}#app.sw{transition:transform .25s ease-out}#app.drag{box-shadow:-12px 0 30px #0002}.us .lh{font-weight:700;padding:2px 4px 6px}.us .ib{left:150px;top:20px;display:flex;gap:4px}.us .ib b{width:34px;height:34px;border-radius:17px;display:grid;place-items:center;transition:background .15s,color .15s}.us .ib b.on{background:var(--ink);color:#fff}.us .ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.us .bt{left:70px;top:110px;display:flex;gap:14px}.us .bt i{width:20px;height:20px;border-radius:50%;background:var(--line);transition:background .08s,transform .08s}.us .bt i.on{background:var(--ink);transform:scale(1.25)}.us .bt i.on:first-child{background:var(--sun)}
-</style></head><body>
+#dia{margin:6px 0 0 auto;width:96px;pointer-events:none;background:#f4f1ecd9;border-radius:12px;padding:2px 2px 0}#dia:empty{display:none}.lefty #dia{margin-left:0}#dia svg{display:block;width:100%;height:auto}
+.us .cn{left:52px;top:60px;font-size:64px;font-weight:700;line-height:1}.us .dg{left:150px;top:36px;width:96px}.us .dg svg{width:100%;height:auto;display:block}</style></head><body>
 <main id="app">
 
-<div class="bar"><div><button id="home" aria-label="返回歌單"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="title" aria-haspopup="dialog"></button></div><div><span id="ver">v1.6.1<br><span class="yr">2026/</span>12/22 01:05</span><button id="bell" aria-label="更新說明"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4zM10 20.5a2 2 0 0 0 4 0"/></svg><i></i></button><button id="met" aria-label="節拍器" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 3h6l4.5 18h-15zM6.2 16h11.6M12 16l5-10"/></svg></button><button id="view" aria-label="切換視角"><svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.500"/></svg></button><button id="mb" aria-label="設定" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/></svg></button></div></div>
-<div id="stage"><div class="cube"><div class="L" id="L1"><i></i></div></div><div class="L" id="L2"><canvas id="gt" aria-label="3D 吉他，拖曳旋轉，在弦上滑動刷弦"></canvas></div><div class="cube"><div class="L" id="L3"><div id="vlab" role="status"></div><div id="held" aria-label="按住的手指"><b>T</b><b>1</b><b>2</b><b>3</b><b>4</b></div><div id="name"></div><div id="next"></div><div id="cnt"></div></div></div><div id="no3d" hidden>這個瀏覽器無法顯示 3D</div></div>
+<div class="bar"><div><button id="home" aria-label="返回歌單"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="title" aria-haspopup="dialog"></button></div><div><span id="ver">v1.7.0<br><span class="yr">2026/</span>12/22 01:15</span><button id="bell" aria-label="更新說明"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4zM10 20.5a2 2 0 0 0 4 0"/></svg><i></i></button><button id="met" aria-label="節拍器" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 3h6l4.5 18h-15zM6.2 16h11.6M12 16l5-10"/></svg></button><button id="view" aria-label="切換視角"><svg viewBox="0 0 24 24"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.500"/></svg></button><button id="mb" aria-label="設定" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/></svg></button></div></div>
+<div id="stage"><div class="cube"><div class="L" id="L1"><i></i></div></div><div class="L" id="L2"><canvas id="gt" aria-label="3D 吉他，拖曳旋轉，在弦上滑動刷弦"></canvas></div><div class="cube"><div class="L" id="L3"><div id="vlab" role="status"></div><div id="held" aria-label="按住的手指"><b>T</b><b>1</b><b>2</b><b>3</b><b>4</b></div><div id="name"></div><div id="next"></div><div id="dia" aria-hidden="true"></div><div id="cnt"></div></div></div><div id="no3d" hidden>這個瀏覽器無法顯示 3D</div></div>
 <div id="deck"><div id="rib" role="slider" tabindex="0" aria-label="歌曲位置" aria-valuemin="1"><div id="track"></div></div>
 <button id="cue" aria-label="歌詞"><div id="lt"></div></button><div id="segs"></div>
 <div id="ctl" class="bar"><div id="spd"><button id="slow" aria-label="慢一點"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><b id="bpm" aria-label="速度"></b><button id="fast" aria-label="快一點"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div>
 <button id="play" aria-label="播放"></button>
 <div><button id="strum"></button><button id="loop" aria-label="循環這段" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"/></svg></button></div></div>
 </div></main>
-<section id="lobby" aria-label="大廳"><div class="lw"><div class="bar"><span></span><div><span id="ver2" style="font-size:10px;line-height:1.3;text-align:right;color:#2b232080;white-space:nowrap">v1.6.1<br>2026/12/22 01:05</span><button id="lbell" aria-label="更新說明"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4zM10 20.5a2 2 0 0 0 4 0"/></svg><i></i></button></div></div><h1>選一首歌</h1><p class="sub">點歌名開始練習</p><ol id="ll"></ol><button id="ladd"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>搜尋 91 譜／加一首歌</button></div></section>
+<section id="lobby" aria-label="大廳"><div class="lw"><div class="bar"><span></span><div><span id="ver2" style="font-size:10px;line-height:1.3;text-align:right;color:#2b232080;white-space:nowrap">v1.7.0<br>2026/12/22 01:15</span><button id="lbell" aria-label="更新說明"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4zM10 20.5a2 2 0 0 0 4 0"/></svg><i></i></button></div></div><h1>選一首歌</h1><p class="sub">點歌名開始練習</p><ol id="ll"></ol><button id="ladd"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>搜尋 91 譜／加一首歌</button></div></section>
 <dialog id="book" aria-label="歌本"><div id="pu"><input id="puq" type="search" placeholder="搜尋 91 譜" enterkeyhint="search" autocomplete="off"><div id="pur"></div></div><div id="songs"></div><button id="add" aria-label="加一首歌" style="width:100%;margin-top:8px"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><div style="display:flex;gap:8px;margin-top:8px"><button id="bk" class="chip2" style="flex:1">備份</button><button id="rs" class="chip2" style="flex:1">匯入</button><input id="rf" type="file" accept=".json,application/json" hidden></div><details id="pukd"><summary>91 譜授權</summary><input id="puk" type="password" placeholder="貼上 91 譜金鑰" autocomplete="off"></details></dialog>
 <dialog id="more" aria-label="設定">
 <div class="set" id="vrow"><span>和弦</span><div class="chips" style="margin:0"><button data-v="text">簡單</button><button data-v="full">原譜</button><button data-v="pluck">撥弦</button></div></div>
@@ -448,7 +449,23 @@ sk=mix(sk,vec3(.64,.44,.36),smoothstep(.45,.75,n3(vRp*42.+7.))*.5);sk=mix(sk,pk,
 const PIC={};
 function build(){const im=s=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=s});if(T3)Promise.all(Object.entries(window.TEX).map(async([k,s])=>PIC[k]=await im(s))).then(()=>{V=make();last='';draw();wake()}).catch(e=>{console.error(e);$('no3d').hidden=false});else $('no3d').hidden=false;pk.x=pk.to=pk.from=X(0)-.45}
 let ln='';
-function chord(n){const A=show?null:active(curBar(),slot),k=n+lefty()+capo+(A?[...A].sort().join(''):'*');if(k==last)return;last=k;V?.chord(n,A);if(ln==n)return;ln=n;const e=$('name');e.textContent=n;e.className=n.length>3?'long':'';void e.offsetWidth;e.classList.add('pop')}
+
+// 平面和弦圖：直式，左邊第 6 弦、右邊第 1 弦；○ 空弦、× 不彈；同一指橫跨多弦＝封閉橫按；T＝拇指
+let dk='';function dia(n){const k=n+lefty();if(k==dk)return;dk=k;$('dia').innerHTML=diaSVG(n,lefty())}
+function diaSVG(n,L){const c=CH[n];if(!c)return'';
+ const F=[...c[0]],G=[...c[1]],ix=i=>L?5-i:i,fr=F.filter(v=>v!='x'&&v!='0').map(Number),mx=fr.length?Math.max(...fr):0,mn=fr.length?Math.min(...fr):0,base=mx<=4?1:mn,R=Math.max(4,mx-base+1);
+ const W=96,x0=14,dx=(W-28)/5,y0=22,dy=18,H=y0+dy*R+8,X=i=>x0+ix(i)*dx,Y=f=>y0+(f-base+.5)*dy,INK='#2b2320';
+ let o=`<svg viewBox="0 0 ${W} ${H}">`;
+ for(let i=0;i<6;i++)o+=`<line x1="${X(i)}" y1="${y0}" x2="${X(i)}" y2="${y0+dy*R}" stroke="${INK}" stroke-width="1"/>`;
+ for(let r=0;r<=R;r++)o+=`<line x1="${x0}" y1="${y0+r*dy}" x2="${x0+5*dx}" y2="${y0+r*dy}" stroke="${INK}" stroke-width="${r==0&&base==1?3.2:1}"/>`;
+ if(base>1)o+=`<text x="${L?W-2:2}" y="${y0+dy*.5+4}" font-size="10" fill="${INK}" text-anchor="${L?'end':'start'}">${base}</text>`;
+ F.forEach((v,i)=>{if(v=='x')o+=`<text x="${X(i)}" y="${y0-6}" font-size="11" text-anchor="middle" fill="#c9202c">×</text>`;else if(v=='0')o+=`<circle cx="${X(i)}" cy="${y0-9}" r="3.4" fill="none" stroke="${INK}" stroke-width="1.2"/>`});
+ const done=new Set();
+ for(let i=0;i<6;i++){const v=F[i],g=G[i];if(v=='x'||v=='0'||g=='0'||done.has(i))continue;const same=[];for(let j=0;j<6;j++)if(G[j]==g&&F[j]==v)same.push(j);same.forEach(j=>done.add(j));const t=g=='5'?'T':g,y=Y(+v);
+  if(same.length>1){const a=Math.min(...same.map(X)),b=Math.max(...same.map(X));o+=`<rect x="${a-6.5}" y="${y-6.5}" width="${b-a+13}" height="13" rx="6.5" fill="${INK}"/><text x="${(a+b)/2}" y="${y+3.8}" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">${t}</text>`}
+  else o+=`<circle cx="${X(i)}" cy="${y}" r="6.6" fill="${g=='5'?'#c9202c':INK}"/><text x="${X(i)}" y="${y+3.6}" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">${t}</text>`}
+ return o+'</svg>'}
+function chord(n){const A=show?null:active(curBar(),slot),k=n+lefty()+capo+(A?[...A].sort().join(''):'*');if(k==last)return;last=k;V?.chord(n,A);dia(n);if(ln==n)return;ln=n;const e=$('name');e.textContent=n;e.className=n.length>3?'long':'';void e.offsetWidth;e.classList.add('pop')}
 function ghost(n){V?.ghost(n,n?active(...nextAt()):null)}
 let raf=0,pt=0,odd=false,drg=null;
 function wake(){if(!raf){pt=performance.now();raf=requestAnimationFrame(tick)}}
@@ -682,12 +699,18 @@ if(history.state?.gtr)history.replaceState(null,'');lobbyPaint();$('app').inert=
  R.onclick=e=>{const b=e.target.closest('[data-pu]');if(b)grab(b.dataset.pu,b.dataset.t,b.dataset.a)};
  window.__pu={grab,fing}}
 // 更新說明：同一舞台先「原本」再「現在」，動畫做到哪，文字才一行一行出現（出現後保留）
-{const APP='1.6.0',U=$('upd'),ST=$('us'),UC=$('uc'),B=$('bell'),NT=$('nt'),cl=x=>x<0?0:x>1?1:x,S=(a,b,t)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)},P=(e,x,y,k='')=>e.style.transform=`translate(${x}px,${y}px)${k}`;
+{const APP='1.7.0',U=$('upd'),ST=$('us'),UC=$('uc'),B=$('bell'),NT=$('nt'),cl=x=>x<0?0:x>1?1:x,S=(a,b,t)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)},P=(e,x,y,k='')=>e.style.transform=`translate(${x}px,${y}px)${k}`;
  const GT='<svg viewBox="0 0 190 76"><rect x="2" y="27" width="22" height="22" rx="4" fill="#4a2f1f"/><rect x="22" y="31" width="92" height="14" fill="#3b2a20"/><path d="M110 38c0-30 26-36 40-28 6 3 10 3 16 0 14-8 22 6 22 28s-8 36-22 28c-6-3-10-3-16 0-14 8-40 2-40-28z" fill="#d49a58"/><circle cx="140" cy="38" r="9" fill="#2b2320"/>'+[0,1,2,3,4,5].map(i=>`<line x1="6" y1="${32.5+i*2.2}" x2="176" y2="${32.5+i*2.2}" stroke="#e9dcc8" stroke-width=".7"/>`).join('')+'</svg>';
  const FB='<svg viewBox="0 0 118 100"><g stroke="#2b2320" stroke-width="1.2">'+[0,1,2,3,4,5].map(i=>`<line x1="${12+i*19}" y1="8" x2="${12+i*19}" y2="92"/>`).join('')+[0,1,2,3,4].map(i=>`<line x1="12" y1="${8+i*21}" x2="107" y2="${8+i*21}"/>`).join('')+'</g><g id="fbd" fill="#c9202c"></g></svg>';
  const DOT=(L)=>L.map(([s,f])=>`<circle cx="${12+s*19}" cy="${8+f*21-10.5}" r="7"/>`).join('');
  const IC=d=>`<b><svg viewBox="0 0 24 24"><path d="${d}"/></svg></b>`;
- const PG=[{t:'節拍器',d:10,
+ const PG=[{t:'和弦圖',d:10,
+  c:[[1.4,'只有和弦名',1],[3.6,'右上角加和弦圖']],
+  h:'<span class="tag"></span><div class="a cn">C</div><div class="a dg"></div>',
+  f(t,E){const[tag,cn,dg]=E,old=t<2.6,g=t>6.2;tag.textContent=old?'原本':'現在';tag.className='tag'+(old?'':' now');ST.classList.toggle('old',old);
+   cn.textContent=g?'G':'C';
+   const o=old?0:S(2.9,3.5,t);dg.style.opacity=o;P(dg,0,(1-o)*10);const k=g?'G':'C';if(dg.dataset.k!=k){dg.dataset.k=k;dg.innerHTML=diaSVG(k,false)}}},
+ {t:'節拍器',d:10,
   c:[[1.4,'沒有節拍器',1],[4.3,'右上角開，跟歌的速度']],
   h:'<span class="tag"></span><div class="a top">明明就</div><div class="a ib">'+IC('M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 1.8H4.4zM10 20.5a2 2 0 0 0 4 0')+IC('M9 3h6l4.5 18h-15zM6.2 16h11.6M12 16l5-10')+IC('M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z')+'</div><div class="a bt"><i></i><i></i><i></i><i></i></div><div class="a fg"></div>',
   f(t,E){const[tag,top,ib,bt,f1]=E,old=t<2.6,M=ib.children[1],D=[...bt.children];tag.textContent=old?'原本':'現在';tag.className='tag'+(old?'':' now');ST.classList.toggle('old',old);
