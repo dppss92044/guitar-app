@@ -109,7 +109,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('gtr-'+k))??d}c
 // 和弦：由第 6 弦到第 1 弦的格數（x 不彈）與手指
 const CH={C:['x32010','032010'],G:['320003','210003'],Am:['x02210','002310'],Em:['022000','023000'],Fmaj7:['xx3210','003210'],F:['133211','134211'],Dm:['xx0231','000231'],D:['xx0232','000132'],E:['022100','023100'],A:['x02220','001230'],
 G7:['320001','320001'],C7:['x32310','032410'],A7:['x02020','002030'],E7:['020100','020100'],D7:['xx0212','000213'],B7:['x21202','021304'],Am7:['x02010','002010'],Em7:['022030','023040'],Dm7:['xx0211','000211'],Cmaj7:['x32000','032000'],
-Cadd9:['x32030','032040'],'G/B':['x20003','010004'],'C/B':['x2001x','020010'],'Am7/G':['302010','302010'],Fsus2:['xx3011','003011'],Gsus4:['330013','230014'],Dsus4:['xx0233','000134'],Asus4:['x02230','001240'],Asus2:['x02200','001200'],Bm:['x24432','013421'],'F#m':['244222','134111'],Bm7:['x24232','013121'],'D/F#':['200232','100243']};
+Cadd9:['x32030','032040'],'G/B':['x20003','010004'],'C/B':['x2001x','020010'],'Am7/G':['302010','302010'],Fsus2:['xx3011','003011'],Gsus4:['330013','230014'],Dsus4:['xx0233','000134'],Asus4:['x02230','001240'],Asus2:['x02200','001200'],Bm:['x24432','013421'],'F#m':['244222','134111'],Bm7:['x24232','013121'],'D/F#':['200232','100243'],'D/C':['x30232','030142'],B7sus4:['x24252','013141'],Cm:['x35543','013421'],'D7-9':['x5454x','031420']};
 const OPEN=[40,45,50,55,59,64],NOTE=['E','A','D','G','B','E'],FN=['','食指','中指','無名指','小指'];
 const L='C G | Am | Fmaj7 G | C',R='C C/B | Am7 Am7/G | Fsus2 Gsus4 | C',R2='C G | Am7 | Fmaj7 G | C';
 
@@ -118,6 +118,9 @@ const FL='C C/B | Am7 Am7/G | Fsus2 Gsus4 | C',N='1 7 | 6 5 | 4 5 | 1';
 const loop=c=>FORM((n,x,p)=>`[${n}] x${p=='I'?2:x}\n${c}`);
 const SHEET=FORM((n,x,p)=>p=='I'?`[${n}] @B\nC G/B | Am7 G | Fsus2 G | C\nC G/B | Am7 Am7 Am7 G | Fsus2 Fsus2 Fsus2 G | C`:`[${n}] x${x} @${p}\n${FL}`);
 const BUILT=[{id:'wojide',title:'我記得',artist:'趙雷',capo:4,bpm:70,pbpm:70,tl:{32:[7.94, 8.75, 9.75, 11.94, 12.75, 13.75, 15.94, 17.44, 19.94, 21.38, 23.94, 25.25, 27.94, 29.25, 31.94, 33.75, 35.94, 37.75, 40, 40.5, 44, 44.5, 55.94, 57.75, 59.94, 61.75, 63.94, 65.75, 67.94, 69.25, 72, 76]},sh:{C:['x32010','032010'],'C/B':['x20010','020010'],'G/B':['x20030','010030'],Am7:['x02010','002010'],'Am7/G':['302010','302010'],Fsus2:['1x301x','503010'],Gsus4:['320013','320014'],G:['320003','320004']},note:'照原譜（浪淘沙編譜）的段落、和弦與撥法，92 小節。間奏的旋律獨奏以分解和弦代替。',text:loop(L),full:SHEET,pluck:loop(N)}];
+// 明明就（周杰倫）：91 譜 原調 A、Capo 2 彈 G 調形、58 拍、指法 T1 21 31 21；歌詞不內建（用＋歌詞自己貼）
+const MM=p=>[['前奏','Cmaj7 D/C | Bm7 Em7 | Am7 D7-9 | Gsus4 G'],['主歌',2,'G A | Cm Cm G D/F# | Em7 A7 | Dsus4 D'],['導歌','B7sus4 B7 | Em7 Bm7 | Am7 | Dsus4 D'],['副歌','Cmaj7 D | Bm7 Em7 | Am7 Cm | G G Am7 G/B\nCmaj7 D | Bm7 Em7 | Am7 Cm'],['間奏','G | A | Cm | G G Dsus4 D'],['主歌',2,'G A | Cm Cm G D/F# | Em7 A7 | Dsus4 D'],['導歌','B7sus4 B7 | Em7 Bm7 | Am7 | Dsus4 D'],['副歌','Cmaj7 D | Bm7 Em7 | Am7 Cm | G G Am7 G/B\nCmaj7 D | Bm7 Em7 | Am7 Cm'],['間奏（明明就）',2,'G G Am7 G/B | Cmaj7 D | Bm7 Em7 | Am7 Cm'],['尾奏','G | Cm | G | Cm | G']].map(([n,x,c])=>c?`[${n}] x${x}${p}\n${c}`:`[${n}]${p}\n${x}`).join('\n\n');
+BUILT.push({id:'mingmingjiu',title:'明明就',artist:'周杰倫',capo:2,bpm:58,pbpm:58,sh:{Gsus4:['3x0013','200014'],'G/B':['x2000x','010000'],'D/F#':['2xx232','100243']},note:'照 91 譜：原調 A（Capo 2 彈 G 調形）、4/4、58 拍，指法 T1 21 31 21（T＝大拇指撥低音）。歌詞請用「＋歌詞」自己貼。',text:MM(''),full:MM(' @T')});
 
 const EX='[主歌] x2\nC | G | Am | Em\n\n[副歌] x2\nFmaj7 G | C Am | Fmaj7 G | C';
 const STR={one:['一個和弦刷一下',null,'M12 4v16M7 15l5 5 5-5'],four:['每拍刷一下',['↓','','↓','','↓','','↓',''],'M3 6v11M8.500 6v11M14.500 6v11M20.500 6v11M1.500 15l1.500 2 1.500-2M7 15l1.500 2 1.500-2M13 15l1.500 2 1.500-2M19 15l1.500 2 1.500-2'],folk:['上下刷',['↓','','↓','↑','','↑','↓','↑'],'M8 4v16M4 16l4 4 4-4M17 20V4M13 8l4-4 4 4'],pick:['一條一條撥',['P','3','2','3','1','3','2','3'],'M4 17v.01M9 12v.01M14 7v.01M19 12v.01M4 20v.01M4 14v.01']};
@@ -407,7 +410,7 @@ sk=mix(sk,vec3(.64,.44,.36),smoothstep(.45,.75,n3(vRp*42.+7.))*.5);sk=mix(sk,pk,
    cap.visible=!!capo;setCapo(capo);cs.visible=!!capo;if(capo){setS(cs,String(capo),'#fff','#c9202c');cs.position.set(-1.95,.4,0)}},
     hum(){},
   pan(dx,dy){if(!LT||!H)return;const w=2*cam.position.distanceTo(LT)*Math.tan(cam.fov*Math.PI/360)/H,m=cam.matrixWorld.elements;for(let i=0;i<3;i++)PT[i]=Math.max(-14,Math.min(14,PT[i]-m[i]*dx*w+m[4+i]*dy*w))},
-  tag(n){tags.forEach((s,i)=>{const a=Math.min(1,amp[i]/.12);s.visible=a>.05;if(s.visible){s.position.set(X(i),.22,8.6);s.material.opacity=a*.9;s.scale.set(.34,.34,1)}});pick.visible=!(isN(n)||(!show&&/[WABE]/.test(secs[curBar()?.sec]?.pat||'')))},
+  tag(n){tags.forEach((s,i)=>{const a=Math.min(1,amp[i]/.12);s.visible=a>.05;if(s.visible){s.position.set(X(i),.22,8.6);s.material.opacity=a*.9;s.scale.set(.34,.34,1)}});pick.visible=!(isN(n)||(!show&&/[WABET]/.test(secs[curBar()?.sec]?.pat||'')))},
   ghost(n,A){const G=n?geo(n):{},U=geo(curCh()),c=n&&CH[n];notes.forEach((o,i)=>{const g=G[i+1],u=U[i+1],cur=fin[i].tg,ok=!!g&&(!A||[...c[1]].some((v,s)=>v==i+1&&A.has(s)))&&!(u&&u.x==g.x&&u.z==g.z&&u.w==g.w&&cur&&!cur.up);o.root.visible=ok;if(ok){o.x=g.x+g.w/2;o.z=g.z;o.root.position.x=o.x;o.tile.scale.x=1+g.w/.6;o.ring.position.z=g.z;o.ring.scale.set(1+g.w/.8,1,1);o.lane.scale.z=g.z+NZ;o.lane.position.z=(g.z-NZ)/2}})},
   draw(t,dt){size();if(!W)return;const e=calm.matches?1:1-Math.exp(-dt/90);az+=(taz-az)*e;el+=(tel-el)*e;zoom+=(tz-zoom)*e;vz+=(tvz-vz)*e;for(let i=0;i<3;i++)PC[i]+=(PT[i]-PC[i])*e;
    const sw=calm.matches||drg?0:Math.sin(t/2600)*.014,a=(az+sw)*sg(),asp=W/H,r=(asp<1?19.5/Math.max(.62,asp)**.55:18.5)*zoom,tg=v3((asp<1?.1:.3)*sg()+PC[0],.2+PC[1],(asp<1?3.7:4)+vz+PC[2]);LT=tg;
@@ -452,7 +455,8 @@ const snap=()=>{view=pos*8+slots(curBar().ch.length)[slot]};
 function glide(){const a=view;snap();const z=view;if(calm.matches||a==z){draw();return}const t0=performance.now();(function f(t){if(playing||drag)return;const p=Math.min(1,Math.max(0,(t-t0)/220));view=a+(z-a)*(1-(1-p)**3);draw();if(p<1)requestAnimationFrame(f)})(t0)}
 const B5=['C','C/B','G/B','Am7'];
 function arr(b,p){const sl=slots(b.ch.length),one=b.ch.length==1,o=[];let run=0,pv=null;for(let s=0;s<8;s++){let i=0;sl.forEach((x,j)=>{if(s>=x)i=j});const n=b.ch[i];if(n!=pv){pv=n;run=s}const f=s-run,q=f%4,bs=B5.includes(n)?5:6;let k='';
-  if(p=='S'||(p=='E'&&!(b.i%4==1&&n=='Am7/G')))k=f?'':'R';else if(p=='E')k=['m6','m4','m2','m3'][q];
+  if(p=='T'){const c=(CH[n]||[''])[0],lo=[...c].findIndex(v=>v!='x'),hi=5-[...c].reverse().findIndex(v=>v!='x'),t=['','1','2','1','3','1','2','1'][s];k=f?(t?'m'+(t=='1'?6-hi:t):''):'m'+(6-lo)}
+  else if(p=='S'||(p=='E'&&!(b.i%4==1&&n=='Am7/G')))k=f?'':'R';else if(p=='E')k=['m6','m4','m2','m3'][q];
   else if(p=='B')k=one?['m5','m3','m2.1','m3','','m3','m2.1','m3'][s]:n=='Fsus2'?['m6.3.2','m4','m3.2','m4'][q]:bs==6?['m6.3.2','m4','m2.1','m3'][q]:['m5.2.1','m3','m2.1','m3'][q];
   else{k=one&&s==4?'':['m'+bs,'m3','m2','m3'][q];if(s==7&&b.ch.length==2){if(b.i%4==2)k='m6;5o';else if(p=='W'&&b.i%4==1)k='m5o;6'}}
   o.push(k)}return o}
