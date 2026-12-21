@@ -4,3 +4,13 @@ addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.f
 addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET'||new URL(r.url).origin!=location.origin)return;
  const put=x=>{if(x.ok){const y=x.clone();e.waitUntil(caches.open(V).then(c=>c.put(r,y)))}return x};
  e.respondWith(r.mode=='navigate'?fetch(r).then(put).catch(()=>caches.match(r).then(x=>x||caches.match('index.html'))):caches.match(r).then(x=>x||fetch(r).then(put)))});
+
+// build 1797864819
+
+// build 1797864924
+
+// build 1797864943
+
+// build 1797865162
+
+// build 1797865372

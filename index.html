@@ -559,4 +559,415 @@ $('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObject
 $('rs').onclick=()=>$('rf').click();
 $('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const b=$('rs');try{const d=JSON.parse(await f.text());if(d.app!='guitar-book'||!Array.isArray(d.songs))throw 0;const ok=d.songs.filter(x=>x&&typeof x.id=='string'&&typeof x.title=='string'&&(x.text==null||typeof x.text=='string')||x&&x.id=='wojide');mine=[...mine.filter(m=>!ok.some(o=>o.id==m.id)),...ok];local();load();b.textContent='已匯入'}catch{b.textContent='檔案不對'}setTimeout(()=>b.textContent='匯入',2500)};
 }
-</script></body></html>
+</script>
+
+
+
+
+<!-- embedded-lyrics-widget -->
+<style>
+  #lyrics-toggle-btn, #lyrics-panel, #lyrics-panel * {
+    font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif !important;
+    font-weight: 700 !important;
+  }
+  #lyrics-toggle-btn {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 99999;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(24, 24, 28, 0.9);
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.32);
+    cursor: pointer;
+  }
+  #lyrics-panel {
+    position: fixed;
+    right: 18px;
+    bottom: 66px;
+    width: min(410px, calc(100vw - 36px));
+    max-height: 68vh;
+    z-index: 99998;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(16, 16, 21, 0.95);
+    color: rgba(255,255,255,0.95);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #lyrics-panel.open { display: flex; }
+  #lyrics-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+    font-size: 12px;
+  }
+  #lyrics-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .lrc-ctrl-btn {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border-radius: 8px;
+    padding: 3px 7px;
+    font-size: 11px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .lrc-ctrl-btn.active-mode { background: #ffe082; color: #141418; border-color: #ffe082; }
+  #lyrics-clock {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    min-width: 56px;
+    text-align: right;
+  }
+  #lyrics-close-btn {
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+  #lyrics-content {
+    padding: 16px 16px 26px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .lrc-line {
+    position: relative;
+    padding: 6px 8px;
+    margin: 2px 0;
+    border-radius: 10px;
+    font-size: 16px;
+    line-height: 1.8;
+    cursor: pointer;
+    word-break: break-word;
+  }
+  .lrc-line.active { background: rgba(255,255,255,0.12); }
+  .lrc-word {
+    position: relative;
+    display: inline-block;
+    color: rgba(255,255,255,0.42);
+    --wp: 0;
+  }
+  .lrc-word::after {
+    content: attr(data-w);
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #ffe082;
+    clip-path: inset(0 calc((1 - var(--wp)) * 100%) 0 0);
+    will-change: clip-path;
+    pointer-events: none;
+  }
+  .lrc-line.passed .lrc-word::after {
+    color: rgba(255,255,255,0.95);
+    clip-path: inset(0 0 0 0);
+  }
+  .lrc-word.tap-target { outline: 1px dashed #ffe082; border-radius: 4px; }
+</style>
+<button id="lyrics-toggle-btn" type="button">KTV 歌詞</button>
+<div id="lyrics-panel" aria-hidden="true">
+  <div id="lyrics-header">
+    <span>KTV 打點／同步</span>
+    <div id="lyrics-controls">
+      <button id="lrc-play-btn" class="lrc-ctrl-btn" type="button">▶</button>
+      <button id="lrc-tap-btn" class="lrc-ctrl-btn" type="button">打字點(Space)</button>
+      <button id="lrc-export-btn" class="lrc-ctrl-btn" type="button">匯出JSON</button>
+      <button id="lrc-offset-minus" class="lrc-ctrl-btn" type="button">-0.2s</button>
+      <button id="lrc-offset-plus" class="lrc-ctrl-btn" type="button">+0.2s</button>
+      <span id="lyrics-clock">00:00.0</span>
+      <button id="lyrics-close-btn" type="button" aria-label="關閉">×</button>
+    </div>
+  </div>
+  <div id="lyrics-content"></div>
+</div>
+<script id="lrc-raw-data" type="text/plain">[00:28.54]我帶著比身體重的行李
+[00:31.29]遊入尼羅河底 經過幾道閃電 看到一堆光圈
+[00:36.68]不確定是不是這裡
+[00:42.22]我看到幾個人站在一起
+[00:44.96]他們拿著剪刀 摘走我的行李 擦拭我的腦袋
+[00:50.46]沒有機會返回去
+[00:55.93]直到我聽見一個聲音
+[01:01.12]我確定是你
+[01:04.24]可你怎記得我
+[01:09.61]我帶來了另界的消息
+[01:14.59]可我怎麼告知你
+[01:17.94]注定失憶著相遇
+[01:23.41]我記得這裡是片樹林
+[01:26.09]後面有個山坡 山坡上的棗樹 每當秋天到來
+[01:31.69]我們把棗裝滿口袋
+[01:37.11]我記得除了朋友我還
+[01:39.87]做過你的叔父 你總喜歡跟在我的屁股後面
+[01:45.38]只是為了那幾個銅錢
+[01:50.84]我記得我們曾是戀人
+[01:53.56]後來戰爭爆發 你上戰場後就 再也沒有回來
+[01:59.14]直到收不到你的信
+[02:04.57]我們總這樣重複分離
+[02:07.27]卻要重新開始 相互送別對方 說著來世再見
+[02:12.86]再次失憶著相聚
+[02:18.06]嗚 嗚 嗚 嗚
+[02:20.09]快來抱抱 快來抱抱我
+[02:31.71]嗚 嗚 嗚 嗚
+[02:33.84]快來抱抱 快來抱抱我
+[03:13.06]在路上我遇到了一位 故去多年的人
+[03:17.56]她是如此年輕 扎著過肩馬尾
+[03:21.46]露出和你一樣的笑
+[03:26.79]她和我講了很多關於你成長的故事
+[03:31.22]在星空另一端 思念從未停止
+[03:35.16]如同墓碑上的名字
+[03:40.57]不要哭 我最親愛的人
+[03:43.28]我最好的玩伴 時空是個圓圈 直行或是轉彎
+[03:48.83]我們最終都會相見
+[03:54.19]在城池的某個拐角處
+[03:56.98]在夕陽西下時 在萬家燈火的某一扇窗紗裡
+[04:02.55]人們失憶著相聚
+[04:08.17]嗚 快來抱抱 快來抱抱我
+[04:21.88]嗚 快來抱抱 快來抱抱我
+[04:30.16]我終於找到你
+[05:03.08]嗚 快來抱抱 快來抱抱我
+[05:11.41]我終於找到你</script>
+<script>
+  (function () {
+    const STORAGE_KEY = 'guitar_ktv_words_v1';
+    const btn = document.getElementById('lyrics-toggle-btn');
+    const panel = document.getElementById('lyrics-panel');
+    const closeBtn = document.getElementById('lyrics-close-btn');
+    const container = document.getElementById('lyrics-content');
+    const playBtn = document.getElementById('lrc-play-btn');
+    const tapBtn = document.getElementById('lrc-tap-btn');
+    const exportBtn = document.getElementById('lrc-export-btn');
+    const minusBtn = document.getElementById('lrc-offset-minus');
+    const plusBtn = document.getElementById('lrc-offset-plus');
+    const clockEl = document.getElementById('lyrics-clock');
+
+    let lines = [];
+    let flatWords = [];
+    let tapCursor = 0;
+    let tapMode = false;
+    let offsetSec = 0;
+    let isSimPlaying = false;
+    let manualOffsetTime = 0;
+    let manualAnchorPerf = performance.now();
+    let lastActiveIdx = -1;
+
+    function parseLrc() {
+      const raw = document.getElementById('lrc-raw-data').textContent.trim().split(/?
+/);
+      const arr = [];
+      for (const l of raw) {
+        const m = l.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/);
+        if (!m) continue;
+        const start = parseInt(m[1], 10) * 60 + parseFloat(m[2]);
+        const text = m[3].trim();
+        if (text) arr.push({ start, end: start + 3.5, text, words: null });
+      }
+      for (let i = 0; i < arr.length; i++) {
+        if (i + 1 < arr.length) arr[i].end = Math.max(arr[i].start + 0.6, arr[i + 1].start - 0.08);
+      }
+      return arr;
+    }
+
+    function ensureWords(arr) {
+      return arr.map((line) => {
+        if (Array.isArray(line.words) && line.words.length) return line;
+        const chars = Array.from(line.text).filter((c) => !/\s/.test(c));
+        const n = chars.length || 1;
+        const dur = Math.max(0.4, (line.end - line.start) / n);
+        const words = chars.map((ch, i) => ({
+          text: ch,
+          start: +(line.start + i * dur).toFixed(3),
+          end: +(line.start + (i + 1) * dur).toFixed(3),
+          locked: false
+        }));
+        return { ...line, words };
+      });
+    }
+
+    function buildDOM(arr) {
+      container.innerHTML = '';
+      flatWords = [];
+      lines = arr.map((line, li) => {
+        const div = document.createElement('div');
+        div.className = 'lrc-line';
+        const wordEls = line.words.map((w, wi) => {
+          const sp = document.createElement('span');
+          sp.className = 'lrc-word';
+          sp.dataset.w = w.text;
+          sp.textContent = w.text;
+          sp.style.setProperty('--wp', '0');
+          sp.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            if (tapMode) {
+              tapCursor = flatWords.findIndex((x) => x.lineIdx === li && x.wordIdx === wi);
+              highlightTapCursor();
+              return;
+            }
+            seekTo(w.start);
+          });
+          div.appendChild(sp);
+          flatWords.push({ lineIdx: li, wordIdx: wi, el: sp, data: w });
+          return sp;
+        });
+        div.addEventListener('click', () => seekTo(line.start));
+        container.appendChild(div);
+        return { ...line, el: div, wordEls };
+      });
+      highlightTapCursor();
+    }
+
+    function highlightTapCursor() {
+      flatWords.forEach((x) => x.el.classList.remove('tap-target'));
+      if (tapMode && flatWords[tapCursor]) flatWords[tapCursor].el.classList.add('tap-target');
+    }
+
+    function findAudio() {
+      const els = Array.from(document.querySelectorAll('audio, video'));
+      return els.find((e) => !e.paused && e.duration > 0) || els[0] || null;
+    }
+
+    function getNowSec(perf) {
+      const audio = findAudio();
+      if (audio && !audio.paused && audio.duration > 0) return audio.currentTime + offsetSec;
+      if (isSimPlaying) return manualOffsetTime + (perf - manualAnchorPerf) / 1000 + offsetSec;
+      return manualOffsetTime + offsetSec;
+    }
+
+    function seekTo(sec) {
+      const audio = findAudio();
+      if (audio) { audio.currentTime = Math.max(0, sec); audio.play().catch(() => {}); }
+      else { manualOffsetTime = Math.max(0, sec); manualAnchorPerf = performance.now(); isSimPlaying = true; }
+    }
+
+    function recordTap(perf) {
+      const t = +getNowSec(perf).toFixed(3);
+      if (tapCursor >= flatWords.length) return;
+      const cur = flatWords[tapCursor];
+      cur.data.start = t;
+      cur.data.locked = true;
+      if (tapCursor > 0) {
+        const prev = flatWords[tapCursor - 1];
+        prev.data.end = Math.max(prev.data.start + 0.05, t);
+        lines[prev.lineIdx].end = Math.max(lines[prev.lineIdx].end, prev.data.end);
+      }
+      lines[cur.lineIdx].start = Math.min(lines[cur.lineIdx].start, t);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ segments: lines.map(({ el, wordEls, ...rest }) => rest) })); } catch (_) {}
+      tapCursor += 1;
+      highlightTapCursor();
+      if (flatWords[tapCursor]) {
+        const nextLine = lines[flatWords[tapCursor].lineIdx];
+        if (nextLine && panel.classList.contains('open')) nextLine.el.scrollIntoView({ block: 'center', behavior: 'auto' });
+      }
+    }
+
+    const baseArr = ensureWords(parseLrc());
+    buildDOM(baseArr);
+
+    fetch('./lyrics.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.segments) && data.segments.length) {
+          buildDOM(ensureWords(data.segments));
+          return;
+        }
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.segments) && parsed.segments.length) buildDOM(ensureWords(parsed.segments));
+        }
+      })
+      .catch(() => {});
+
+    btn.addEventListener('click', () => {
+      const open = panel.classList.toggle('open');
+      panel.setAttribute('aria-hidden', String(!open));
+    });
+    closeBtn.addEventListener('click', () => { panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); });
+    minusBtn.addEventListener('click', () => { offsetSec = +(offsetSec - 0.2).toFixed(2); });
+    plusBtn.addEventListener('click', () => { offsetSec = +(offsetSec + 0.2).toFixed(2); });
+    playBtn.addEventListener('click', () => {
+      const audio = findAudio();
+      if (audio && audio.src) { if (audio.paused) audio.play().catch(() => {}); else audio.pause(); return; }
+      if (!isSimPlaying) { manualAnchorPerf = performance.now(); isSimPlaying = true; }
+      else { manualOffsetTime += (performance.now() - manualAnchorPerf) / 1000; isSimPlaying = false; }
+    });
+    tapBtn.addEventListener('click', () => {
+      tapMode = !tapMode;
+      tapBtn.classList.toggle('active-mode', tapMode);
+      highlightTapCursor();
+    });
+    exportBtn.addEventListener('click', () => {
+      const payload = JSON.stringify({ segments: lines.map(({ el, wordEls, ...rest }) => rest) }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'lyrics.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (tapMode && panel.classList.contains('open') && e.code === 'Space') {
+        e.preventDefault();
+        recordTap(performance.now());
+      }
+    });
+
+    function fmt(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      return String(m).padStart(2, '0') + ':' + (s % 60).toFixed(1).padStart(4, '0');
+    }
+
+    function tick(now) {
+      const cur = getNowSec(now);
+      clockEl.textContent = fmt(cur);
+      const audio = findAudio();
+      playBtn.textContent = (audio ? !audio.paused : isSimPlaying) ? '❚❚' : '▶';
+
+      let activeIdx = -1;
+      for (let i = 0; i < lines.length; i++) { if (cur >= lines[i].start) activeIdx = i; else break; }
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const el = line.el;
+        if (i < activeIdx) {
+          el.classList.remove('active'); el.classList.add('passed');
+          line.wordEls.forEach((wEl) => wEl.style.setProperty('--wp', '1'));
+        } else if (i === activeIdx) {
+          el.classList.add('active'); el.classList.remove('passed');
+          for (let j = 0; j < line.words.length; j++) {
+            const w = line.words[j];
+            const nextStart = line.words[j + 1] ? line.words[j + 1].start : line.end;
+            const endT = Math.max(w.start + 0.06, Math.min(w.end || nextStart, nextStart));
+            let p = 0;
+            if (cur >= endT) p = 1;
+            else if (cur > w.start) p = (cur - w.start) / (endT - w.start);
+            line.wordEls[j].style.setProperty('--wp', p.toFixed(3));
+          }
+        } else {
+          el.classList.remove('active', 'passed');
+          line.wordEls.forEach((wEl) => wEl.style.setProperty('--wp', '0'));
+        }
+      }
+      if (!tapMode && activeIdx !== lastActiveIdx && activeIdx >= 0 && panel.classList.contains('open')) {
+        lastActiveIdx = activeIdx;
+        lines[activeIdx].el.scrollIntoView({ block: 'center', behavior: 'auto' });
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+</script>
+<!-- /embedded-lyrics-widget -->
+</body></html>
