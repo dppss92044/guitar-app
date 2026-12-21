@@ -22,3 +22,5 @@ addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET'||new URL(r.url
 // auto-open-lyrics 1797866329
 
 // remove-lyrics-toggle-btn 1797866568
+
+// remove-lyrics-panel 1797866847
