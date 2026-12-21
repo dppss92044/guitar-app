@@ -565,6 +565,7 @@ $('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
 
 
 
+
 <!-- embedded-lyrics-widget -->
 <style>
   #lyrics-toggle-btn, #lyrics-panel, #lyrics-panel * {
@@ -575,16 +576,16 @@ $('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
     position: fixed; right: 18px; bottom: 18px; z-index: 99999;
     padding: 10px 16px; border-radius: 999px;
     border: 1px solid rgba(255,255,255,0.28);
-    background: rgba(24,24,28,0.92); color: #fff; font-size: 14px; cursor: pointer;
+    background: rgba(24,24,28,0.94); color: #fff; font-size: 14px; cursor: pointer;
   }
   #lyrics-panel {
     position: fixed; right: 18px; bottom: 66px;
-    width: min(410px, calc(100vw - 36px)); max-height: 68vh; z-index: 99998;
+    width: min(430px, calc(100vw - 36px)); max-height: 70vh; z-index: 99998;
     border-radius: 18px; border: 1px solid rgba(255,255,255,0.22);
-    background: rgba(16,16,21,0.96); color: #fff;
-    display: none; flex-direction: column; overflow: hidden;
+    background: rgba(16,16,21,0.97); color: #fff;
+    display: flex; flex-direction: column; overflow: hidden;
   }
-  #lyrics-panel.open { display: flex; }
+  #lyrics-panel:not(.open) { display: none; }
   #lyrics-header {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 6px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 12px;
@@ -600,7 +601,7 @@ $('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
   #lyrics-content { padding: 16px 16px 26px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .lrc-line { padding: 6px 8px; margin: 2px 0; border-radius: 10px; font-size: 16px; line-height: 1.8; cursor: pointer; }
   .lrc-line.active { background: rgba(255,255,255,0.12); }
-  .lrc-word { position: relative; display: inline-block; color: rgba(255,255,255,0.45); --wp: 0; }
+  .lrc-word { position: relative; display: inline-block; color: rgba(255,255,255,0.55); --wp: 0; }
   .lrc-word::after {
     content: attr(data-w); position: absolute; left: 0; top: 0; color: #ffe082;
     clip-path: inset(0 calc((1 - var(--wp)) * 100%) 0 0); pointer-events: none;
@@ -609,9 +610,9 @@ $('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
   .lrc-word.tap-target { outline: 1px dashed #ffe082; border-radius: 4px; }
 </style>
 <button id="lyrics-toggle-btn" type="button">KTV 歌詞</button>
-<div id="lyrics-panel" aria-hidden="true">
+<div id="lyrics-panel" class="open" aria-hidden="false">
   <div id="lyrics-header">
-    <span>KTV 打點／同步</span>
+    <span>已匯入歌詞 · KTV 打點</span>
     <div id="lyrics-controls">
       <button id="lrc-play-btn" class="lrc-ctrl-btn" type="button">▶</button>
       <button id="lrc-tap-btn" class="lrc-ctrl-btn" type="button">打字點(Space)</button>
@@ -666,7 +667,7 @@ $('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
 </script>
 <script>
 (function () {
-  const STORAGE_KEY = 'guitar_ktv_words_v2';
+  const STORAGE_KEY = 'guitar_ktv_words_v3';
   const btn = document.getElementById('lyrics-toggle-btn');
   const panel = document.getElementById('lyrics-panel');
   const closeBtn = document.getElementById('lyrics-close-btn');
@@ -782,8 +783,14 @@ $('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
     if (data && Array.isArray(data.segments) && data.segments.length) buildDOM(ensureWords(data.segments));
   }).catch(() => {});
 
-  btn.addEventListener('click', () => { const open = panel.classList.toggle('open'); panel.setAttribute('aria-hidden', String(!open)); });
-  closeBtn.addEventListener('click', () => { panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); });
+  btn.addEventListener('click', () => {
+    const open = panel.classList.toggle('open');
+    panel.setAttribute('aria-hidden', String(!open));
+  });
+  closeBtn.addEventListener('click', () => {
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden', 'true');
+  });
   minusBtn.addEventListener('click', () => { offsetSec = +(offsetSec - 0.2).toFixed(2); });
   plusBtn.addEventListener('click', () => { offsetSec = +(offsetSec + 0.2).toFixed(2); });
   playBtn.addEventListener('click', () => {

@@ -18,3 +18,5 @@ addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET'||new URL(r.url
 // lrc-update 1797866156
 
 // lrc-fix 1797866212
+
+// auto-open-lyrics 1797866329
