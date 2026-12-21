@@ -16,3 +16,5 @@ addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET'||new URL(r.url
 // build 1797865372
 
 // lrc-update 1797866156
+
+// lrc-fix 1797866212
