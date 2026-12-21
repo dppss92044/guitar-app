@@ -572,12 +572,6 @@ $('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
     font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif !important;
     font-weight: 700 !important;
   }
-  #lyrics-toggle-btn {
-    position: fixed; right: 18px; bottom: 18px; z-index: 99999;
-    padding: 10px 16px; border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.28);
-    background: rgba(24,24,28,0.94); color: #fff; font-size: 14px; cursor: pointer;
-  }
   #lyrics-panel {
     position: fixed; right: 18px; bottom: 66px;
     width: min(430px, calc(100vw - 36px)); max-height: 70vh; z-index: 99998;
@@ -609,7 +603,6 @@ $('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
   .lrc-line.passed .lrc-word::after { color: rgba(255,255,255,0.95); clip-path: inset(0 0 0 0); }
   .lrc-word.tap-target { outline: 1px dashed #ffe082; border-radius: 4px; }
 </style>
-<button id="lyrics-toggle-btn" type="button">KTV 歌詞</button>
 <div id="lyrics-panel" class="open" aria-hidden="false">
   <div id="lyrics-header">
     <span>已匯入歌詞 · KTV 打點</span>
@@ -668,7 +661,6 @@ $('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
 <script>
 (function () {
   const STORAGE_KEY = 'guitar_ktv_words_v3';
-  const btn = document.getElementById('lyrics-toggle-btn');
   const panel = document.getElementById('lyrics-panel');
   const closeBtn = document.getElementById('lyrics-close-btn');
   const container = document.getElementById('lyrics-content');
@@ -783,9 +775,7 @@ $('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
     if (data && Array.isArray(data.segments) && data.segments.length) buildDOM(ensureWords(data.segments));
   }).catch(() => {});
 
-  btn.addEventListener('click', () => {
-    const open = panel.classList.toggle('open');
-    panel.setAttribute('aria-hidden', String(!open));
+  panel.setAttribute('aria-hidden', String(!open));
   });
   closeBtn.addEventListener('click', () => {
     panel.classList.remove('open');
